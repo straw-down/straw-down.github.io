@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://straw-down.github.io/sitemap.xml
