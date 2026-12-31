@@ -139,3 +139,8 @@ start();addEventListener('hashchange',()=>{if(/^#batch=/.test(location.hash))sta
 // 页面开过夜，回来时把「今天」换新
 let seen=today();addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==seen){const fresh=!st.touched&&!st.id&&st.date===seen;seen=today();if(fresh)st.date=seen;sync();draw();list()}});
 })();
+/* A quick sideways drag can look like a flick, and the browser then ignores the next tap. Holding the move here stops that. */
+(function(el){if(!el)return;let a=null;
+el.addEventListener('touchstart',e=>{a=e.touches[0]},{passive:true});
+el.addEventListener('touchmove',e=>{const t=e.touches[0];if(!a||!e.cancelable||Math.abs(t.clientX-a.clientX)<=Math.abs(t.clientY-a.clientY))return;e.preventDefault();const r=el.getBoundingClientRect(),w=26,v=Math.round(Math.max(0,Math.min(1,(t.clientX-r.left-w/2)/(r.width-w)))*el.max);if(+el.value!==v){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}},{passive:false});
+})(document.querySelector('#cday'));

@@ -179,3 +179,8 @@ if(box){const ok=(()=>{try{return!!document.createElement('canvas').getContext('
 if(C){out();let id=null;try{id=sessionStorage.getItem('strawdown.edit');sessionStorage.removeItem('strawdown.edit')}catch{}const a=id&&herd.find(x=>x.id===id);if(a)edit(a)}
 drawHerd();
 })();
+/* A quick sideways drag can look like a flick, and the browser then ignores the next tap. Holding the move here stops that. */
+(function(el){if(!el)return;let a=null;
+el.addEventListener('touchstart',e=>{a=e.touches[0]},{passive:true});
+el.addEventListener('touchmove',e=>{const t=e.touches[0];if(!a||!e.cancelable||Math.abs(t.clientX-a.clientX)<=Math.abs(t.clientY-a.clientY))return;e.preventDefault();},{passive:false});
+})(document.querySelector('#wheel'));
