@@ -130,3 +130,7 @@ dialog[open]{grid-template-columns:1fr;overflow:auto;align-content:start}dialog 
 .cards .hascw{padding-top:5mm;padding-bottom:5mm}.cards .hascw .ctop{height:26mm}.cards .hascw .ctop h2{max-height:26mm}.cards .hascw .ctop img{height:25mm}.cards .hascw dl{margin-top:2.5mm;gap:1.5mm 8mm}.cards .hascw .lines{gap:5mm 6mm}
 @media(max-width:600px){.loadnote{flex-direction:column}}
 @media print{#dateask,.loadnote{display:none!important}}
+/* 页头六项（多了 Eggs），手机上还是一行；首页的孵蛋入口 */
+@media(max-width:860px){.top nav a{padding:9px clamp(3px,1.9vw,14px);font-size:clamp(15px,4.1vw,18px)}}
+@media(max-width:359px){.top nav a{padding:9px 3px}}
+.eggdoor{background:var(--lite);padding:92px 0 56px}.eggdoor h2{margin:0}.eggdoor p{margin:8px 0 18px}.eggdoor ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.eggdoor a{display:block;min-height:52px;padding:10px 20px;border-radius:14px;background:#fff;font-weight:700;text-decoration:none}.eggdoor a:hover{background:var(--ink);color:#fff}.eggdoor small{display:block;font-weight:400;font-size:16px}

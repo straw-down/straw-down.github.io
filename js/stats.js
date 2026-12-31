@@ -77,22 +77,29 @@
     b.onclick = function () { choose(!yes); };
   }
 
-  /* Which tools get used. Only a fixed name is sent, once per page view: never an animal, a name, a tag number or a date. */
+  /* Which tools get used. Only a fixed name is sent, once per page view: never an animal, a batch, a name, a tag number or a date. */
   var used = {};
   function use(name) { if (on && allowed() && !used[name]) { used[name] = 1; gtag('event', name); } }
-  var PRESS = [['#today, [data-step]', 'set_date'], ['#sample', 'load_example'], ['#view button', 'change_view'], ['#go', 'print_list'], ['#ics', 'save_calendar'], ['#csv', 'download_list'], ['#months button', 'open_chart'], ['#cprint', 'print_chart']];
+  var PRESS = [['#today, [data-step]', 'set_date'], ['#sample', 'load_example'], ['#view button', 'change_view'], ['#go', 'print_list'], ['#ics', 'save_calendar'], ['#csv', 'download_list'], ['#months button', 'open_chart'], ['#cprint', 'print_chart'],
+    ['.eggs #print, #printall, #blist [data-a="print"]', 'print_hatch_calendar'], ['#blist [data-a="ics"]', 'save_calendar'], ['#cdays button, .e-state label', 'compare_egg']];
   addEventListener('click', function (e) {
     var t = e.target;
     if (t && t.closest) PRESS.forEach(function (p) { if (t.closest(p[0])) use(p[1]); });
   }, true);
   function later(f) { setTimeout(f, 0); }
-  addEventListener('input', function (e) { if (e.target.id === 'bred') use('set_date'); });
+  addEventListener('input', function (e) { if (e.target.id === 'bred' || e.target.id === 'day') use('set_date'); if (e.target.id === 'cday') use('compare_egg'); });
   addEventListener('change', function (e) { if (e.target.id === 'year') use('open_chart'); });
   /* The wheel on the home page is dragged or turned with the arrow keys. */
   addEventListener('pointerup', function () { if (turned) use('turn_wheel'); turned = false; });
   var turned = false;
   addEventListener('pointermove', function (e) { if (e.buttons && e.target.closest && e.target.closest('#wheel')) turned = true; });
   addEventListener('keydown', function (e) { if (e.target.id === 'wheel' && /^(Arrow|Page)/.test(e.key)) use('turn_wheel'); });
+  /* A batch of eggs counts as added only when the page took it. */
+  addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('#save')) return;
+    var n = document.querySelectorAll('#blist > li').length;
+    later(function () { if (document.querySelectorAll('#blist > li').length > n) use('add_batch'); });
+  }, true);
   /* An animal counts as added only when the page took it. */
   addEventListener('submit', function (e) {
     if (e.target.id !== 'calc') return;
